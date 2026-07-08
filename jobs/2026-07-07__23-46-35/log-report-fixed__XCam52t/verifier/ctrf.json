@@ -1,0 +1,53 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "0.0.0",
+    "timestamp": "2026-07-08T04:46:38.551365+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 0,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783485998535,
+            "stop": 1783485998551
+        },
+        "environment": {
+            "buildName": "Pytest JSON CTRF Report",
+            "buildNumber": "000",
+            "buildUrl": "https://ctrf.io"
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_schema_is_exact",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 6,
+                "start": 1783485998542,
+                "stop": 1783485998548,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_schema_is_exact():\n>       report = load_report()\n                 ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:51: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_report():\n>       assert REPORT_PATH.exists(), \"expected /app/report.json to exist\"\nE       AssertionError: expected /app/report.json to exist\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:43: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_report_matches_access_log",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 1,
+                "start": 1783485998549,
+                "stop": 1783485998550,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_matches_access_log():\n>       assert load_report() == expected_report()\n               ^^^^^^^^^^^^^\n\n/tests/test_outputs.py:61: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def load_report():\n>       assert REPORT_PATH.exists(), \"expected /app/report.json to exist\"\nE       AssertionError: expected /app/report.json to exist\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:43: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

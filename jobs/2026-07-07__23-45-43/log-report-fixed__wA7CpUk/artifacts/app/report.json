@@ -1,0 +1,15 @@
+{
+  "client_ips": [
+    "10.0.0.5",
+    "192.168.0.1",
+    "192.168.0.2"
+  ],
+  "path_counts": {
+    "/about.html": 2,
+    "/api/login": 1,
+    "/index.html": 3
+  },
+  "top_path": "/index.html",
+  "total_requests": 6,
+  "unique_ips": 3
+}

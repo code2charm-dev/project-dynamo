@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.5.2
+collected 2 items
+
+../tests/test_outputs.py FF                                              [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_report_schema_is_exact __________________________
+
+    def test_report_schema_is_exact():
+>       report = load_report()
+                 ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+>       assert REPORT_PATH.exists(), "expected /app/report.json to exist"
+E       AssertionError: expected /app/report.json to exist
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:43: AssertionError
+________________________ test_report_matches_access_log ________________________
+
+    def test_report_matches_access_log():
+>       assert load_report() == expected_report()
+               ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+>       assert REPORT_PATH.exists(), "expected /app/report.json to exist"
+E       AssertionError: expected /app/report.json to exist
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:43: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_schema_is_exact - AssertionError...
+FAILED ../tests/test_outputs.py::test_report_matches_access_log - AssertionEr...
+============================== 2 failed in 0.02s ===============================
